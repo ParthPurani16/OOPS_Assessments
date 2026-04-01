@@ -1,0 +1,20 @@
+#include <stdio.h>
+
+int main()
+{
+    FILE *fp;
+    char goal[100];
+
+    fp = fopen("study.txt","w");
+    printf("Enter your study goal: ");
+    gets(goal);
+    fprintf(fp,"%s",goal);
+    fclose(fp);
+
+    fp = fopen("study.txt","r");
+    fgets(goal,100,fp);
+    printf("Your saved goal: %s",goal);
+    fclose(fp);
+
+    return 0;
+}
